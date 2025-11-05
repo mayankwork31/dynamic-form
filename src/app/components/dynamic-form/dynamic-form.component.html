@@ -1,0 +1,118 @@
+<div class="dynamic-form-container" *ngIf="schema">
+  <div class="form-header">
+    <h2 class="form-title">{{ schema.title }}</h2>
+    <p class="form-description" *ngIf="schema.description">{{ schema.description }}</p>
+  </div>
+
+  <form [formGroup]="dynamicForm" (ngSubmit)="onSubmit()" class="dynamic-form">
+    <div *ngFor="let field of fields" class="form-group">
+      
+      <div *ngIf="field.type === 'text' || field.type === 'email' || field.type === 'password' || field.type === 'number'" class="input-group">
+        <label class="form-label">{{field.label}}<span *ngIf="field.required" class="required">*</span></label>
+        <input [type]="field.type === 'number' ? 'number' : (field.type === 'email' ? 'email' : (field.type === 'password' ? 'password' : 'text'))"
+          [formControlName]="field.name" [placeholder]="field.placeholder || ''"
+          [readonly]="field.readonly || false" class="form-control"
+          [class.is-invalid]="isFieldInvalid(field.name)">
+        <div *ngIf="getFieldError(field.name)" class="error-message">
+          {{ getFieldError(field.name) }}
+        </div>
+      </div>
+
+      <div *ngIf="field.type === 'date'" class="input-group">
+        <label class="form-label">{{field.label}}<span *ngIf="field.required" class="required">*</span></label>
+        <input type="date" [formControlName]="field.name" [readonly]="field.readonly || false"
+          class="form-control" [class.is-invalid]="isFieldInvalid(field.name)">
+        <div *ngIf="getFieldError(field.name)" class="error-message">
+          {{getFieldError(field.name)}}
+        </div>
+      </div>
+
+      <div *ngIf="field.type === 'textarea'" class="input-group">
+        <label class="form-label">{{field.label}}<span *ngIf="field.required" class="required">*</span></label>
+        <textarea [formControlName]="field.name" [placeholder]="field.placeholder || ''"
+          [readonly]="field.readonly || false" rows="4" class="form-control"
+          [class.is-invalid]="isFieldInvalid(field.name)">
+        </textarea>
+        <div *ngIf="getFieldError(field.name)" class="error-message">
+          {{getFieldError(field.name)}}
+        </div>
+      </div>
+
+      <div *ngIf="field.type === 'dropdown'" class="input-group">
+        <label class="form-label">{{field.label}}<span *ngIf="field.required" class="required">*</span></label>
+        <select [formControlName]="field.name" class="form-control"
+          [class.is-invalid]="isFieldInvalid(field.name)" (blur)="onFieldBlur(field.name)">
+          <option value="">Select {{ field.label }}</option>
+          <option *ngFor="let option of getFieldOptions(field)" [value]="option">
+            {{option}}
+          </option>
+        </select>
+        <div *ngIf="getFieldError(field.name)" class="error-message">
+          {{getFieldError(field.name)}}
+        </div>
+      </div>
+
+      <div *ngIf="field.type === 'dropdown-multi'" class="input-group">
+        <label class="form-label">{{field.label}}<span *ngIf="field.required" class="required">*</span></label>
+        <div class="multi-select-dropdown" [class.is-invalid]="isFieldInvalid(field.name)">
+          <div class="multi-select-trigger" (click)="toggleMultiDropdown(field.name)">
+            <span class="selected-text">{{ getMultiSelectDisplayText(field.name) }}</span>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+          <div *ngIf="openDropdowns[field.name]" class="multi-select-options">
+            <div *ngFor="let option of getFieldOptions(field)" class="multi-select-option">
+              <input type="checkbox" 
+                [checked]="isMultiDropdownChecked(field.name, option)"
+                (change)="onMultiDropdownChange(field.name, option, $event)">
+              <label>{{option}}</label>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="getFieldError(field.name)" class="error-message">
+          {{getFieldError(field.name)}}
+        </div>
+      </div>
+
+      <div *ngIf="field.type === 'radio'" class="input-group">
+        <label class="form-label">{{field.label}}<span *ngIf="field.required" class="required">*</span></label>
+        <div class="radio-group">
+          <div *ngFor="let option of getFieldOptions(field)" class="radio-option">
+            <input type="radio" [name]="field.name" [value]="option" [formControlName]="field.name">
+            <label>{{option}}</label>
+          </div>
+        </div>
+        <div *ngIf="getFieldError(field.name)" class="error-message">
+          {{getFieldError(field.name)}}
+        </div>
+      </div>
+
+      <div *ngIf="field.type === 'multiselect'" class="input-group">
+        <label class="form-label">{{field.label}}<span *ngIf="field.required" class="required">*</span></label>
+        <div class="checkbox-group">
+          <div *ngFor="let option of getFieldOptions(field)" class="checkbox-option">
+            <input type="checkbox" (change)="onMultiselectChange(field.name, option, $event)">
+            <label>{{option}}</label>
+          </div>
+        </div>
+        <div *ngIf="getFieldError(field.name)" class="error-message">
+          {{getFieldError(field.name)}}
+        </div>
+      </div>
+
+      <div *ngIf="field.type === 'checkbox'" class="input-group">
+        <div class="checkbox-single">
+          <input type="checkbox" [formControlName]="field.name">
+          <label class="checkbox-label">{{field.label}}<span *ngIf="field.required" class="required">*</span></label>
+        </div>
+        <div *ngIf="getFieldError(field.name)" class="error-message">
+          {{getFieldError(field.name)}}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Submit</button>
+      <button type="button" class="btn btn-secondary" (click)="resetForm()">Reset</button>
+    </div>
+  </form>
+</div>

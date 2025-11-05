@@ -1,27 +1,61 @@
-# DynamicForm
+# Dynamic Form Builder
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Dynamic Form Component in Angular framework that renders form fields based on a configurable JSON schema. The component also supports multiple field types, validation rules, and is designed for reusability and scalability across different forms.
 
-## Development server
+## Steps to Run the Application
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+1. Clone the repository: git clone https://github.com/mayankwork31/dynamic-form.git
+2. Install dependencies: npm install
+3. Start development server: ng serve
+4. Open browser and navigate to `http://localhost:4200/`
 
-## Code scaffolding
+## JSON Schema Format
+The dynamic form accepts a JSON schema with the following structure:
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```json
+{
+  "title": "Form Title",
+  "description": "Optional form description",
+  "fields": [
+    {
+      "label": "Field Label",
+      "name": "fieldName",
+      "type": "text|email|password|number|date|textarea|dropdown|dropdown-multi|multiselect|checkbox|radio",
+      "required": true,
+      "placeholder": "Optional placeholder",
+      "validation": {
+        "pattern": "regex pattern",
+        "message": "custom error message",
+        "min": 0,
+        "max": 100,
+        "minLength": 5,
+        "maxLength": 255
+      },
+      "options": ["option1", "option2"],
+      "disabled": false,
+      "readonly": false,
+      "defaultValue": "default value"
+    }
+  ]
+}
+```
 
-## Build
+## Example Output
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+When form is submitted successfully:
+```json
+{
+  "isValid": true,
+  "data": {
+    "fullName": "Mayank Bhardwaj",
+    "email": "mayank@gmail.com",
+    "password": "password123",
+    "dob": "1994-10-31",
+    "gender": "Male",
+    "contactMethod": "Email",
+    "hobbies": ["Reading", "Sports"],
+    "skills": ["JavaScript", "Angular"],
+    "subscribe": true,
+    "about": "Software developer"
+  }
+}

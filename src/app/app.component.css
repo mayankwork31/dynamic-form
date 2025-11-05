@@ -1,0 +1,89 @@
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  color: #333;
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin: 0 0 0.5rem 0;
+}
+
+.app-description {
+  color: #666;
+  font-size: 1rem;
+  margin: 0 auto;
+}
+
+.schema-selector {
+  padding: 10px;
+  margin: 10px;
+}
+
+.schema-selector h3 {
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.schema-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.schema-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+}
+
+.schema-btn:hover {
+  background: #f5f5f5;
+}
+
+.schema-btn.active {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+}
+
+.results-section {
+  background: #f9f9f9;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.results-section h3 {
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.json-output {
+  background: #f5f5f5;
+  padding: 1rem;
+  font-family: monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  border: 1px solid #ddd;
+}
